@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import '../db/database_helper.dart';
+import '../services/backup_service.dart';
 import '../models/user.dart';
 import '../models/income_category.dart';
 import '../models/expense_group.dart';
@@ -222,6 +223,7 @@ class AppProvider extends ChangeNotifier {
   // =========== INIT ===========
   Future<void> init() async {
     await Future.wait([
+      BackupService.instance.tryDailyBackup(),
       loadUsers(),
       loadIncomeCategories(),
       loadExpenseGroups(),

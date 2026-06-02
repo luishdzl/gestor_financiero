@@ -1,17 +1,25 @@
-# gestor_financiero
+# Gestor Financiero
 
-A new Flutter project.
+Aplicación móvil de gestión financiera personal con soporte multiplataforma.
 
-## Getting Started
+## Funcionalidades
 
-This project is a starting point for a Flutter application.
+- Registro de ingresos y gastos por categorías
+- Dashboard con balance, formulario rápido y últimos movimientos
+- Múltiples usuarios con moneda personalizada
+- Reportes con gráficos (barras mensuales, top categorías, distribución anual)
+- Exportación e importación de base de datos
+- Respaldos automáticos diarios (30 días de rotación)
+- Tema claro/oscuro
 
-A few resources to get you started if this is your first Flutter project:
+## Tecnologías
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- Flutter (Material 3)
+- SQLite (sqflite)
+- Provider (estado)
+- fl_chart (gráficos)
+- Google Fonts (Inter)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+---
+
+© 2026 Luis Jose Hernandez Lugo. Todos los derechos reservados.

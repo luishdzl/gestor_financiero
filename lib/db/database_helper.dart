@@ -277,6 +277,67 @@ class DatabaseHelper {
     ''');
   }
 
+  // === REPORTS ===
+  Future<List<Map<String, dynamic>>> getMonthlySummary({int? year}) async {
+    final db = await database;
+    final yearFilter = year != null ? "AND strftime('%Y', date) = '$year'" : '';
+    return await db.rawQuery('''
+      SELECT 
+        strftime('%m', date) as month,
+        SUM(CASE WHEN type = 'income' THEN amount ELSE 0 END) as income,
+        SUM(CASE WHEN type = 'expense' THEN amount ELSE 0 END) as expense
+      FROM transactions
+      WHERE 1=1 $yearFilter
+      GROUP BY month
+      ORDER BY month
+    ''');
+  }
+
+  Future<List<Map<String, dynamic>>> getYearlySummary() async {
+    final db = await database;
+    return await db.rawQuery('''
+      SELECT 
+        strftime('%Y', date) as year,
+        SUM(CASE WHEN type = 'income' THEN amount ELSE 0 END) as income,
+        SUM(CASE WHEN type = 'expense' THEN amount ELSE 0 END) as expense
+      FROM transactions
+      GROUP BY year
+      ORDER BY year
+    ''');
+  }
+
+  Future<Map<String, dynamic>> getPeriodSummary(String startDate, String endDate) async {
+    final db = await database;
+    final result = await db.rawQuery('''
+      SELECT 
+        COUNT(*) as total_transactions,
+        COALESCE(SUM(CASE WHEN type = 'income' THEN amount ELSE 0 END), 0) as income,
+        COALESCE(SUM(CASE WHEN type = 'expense' THEN amount ELSE 0 END), 0) as expense,
+        COALESCE(SUM(CASE WHEN type = 'income' THEN amount ELSE -amount END), 0) as balance
+      FROM transactions
+      WHERE date >= ? AND date <= ?
+    ''', [startDate, endDate]);
+    if (result.isEmpty) return {};
+    return result.first;
+  }
+
+  Future<List<Map<String, dynamic>>> getTopCategories(String type, {int limit = 5}) async {
+    final db = await database;
+    final table = type == 'income' ? 'income_categories' : 'expense_categories';
+    return await db.rawQuery('''
+      SELECT 
+        c.name as category,
+        SUM(t.amount) as total,
+        COUNT(*) as count
+      FROM transactions t
+      JOIN $table c ON t.category_id = c.id
+      WHERE t.type = ?
+      GROUP BY t.category_id
+      ORDER BY total DESC
+      LIMIT ?
+    ''', [type, limit]);
+  }
+
   Future close() async {
     final db = await database;
     db.close();

@@ -8,8 +8,9 @@ import 'screens/dashboard/dashboard_screen.dart';
 import 'screens/categories/income_categories_screen.dart';
 import 'screens/categories/expense_categories_screen.dart';
 import 'screens/transactions/transactions_screen.dart';
-import 'screens/users/users_screen.dart';
-import 'screens/apoyanos/apoyanos_screen.dart';
+import 'screens/reports/reports_screen.dart';
+import 'screens/settings/settings_screen.dart';
+import 'providers/reports_provider.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -29,8 +30,11 @@ class MyApp extends StatelessWidget {
       create: (_) => ThemeProvider()..init(),
       child: Consumer<ThemeProvider>(
         builder: (context, themeProvider, _) {
-          return ChangeNotifierProvider(
-            create: (_) => AppProvider()..init(),
+          return MultiProvider(
+            providers: [
+              ChangeNotifierProvider(create: (_) => AppProvider()..init()),
+              ChangeNotifierProvider(create: (_) => ReportsProvider()),
+            ],
             child: MaterialApp(
               title: 'Gestor Financiero',
               debugShowCheckedModeBanner: false,
@@ -71,8 +75,8 @@ class _MainShellState extends State<MainShell> {
           const IncomeCategoriesScreen(),
           const ExpenseCategoriesScreen(),
           const TransactionsScreen(),
-          const UsersScreen(),
-          const ApoyanosScreen(),
+          const ReportsScreen(),
+          const SettingsScreen(),
         ],
       ),
       bottomNavigationBar: NavigationBar(
@@ -100,14 +104,14 @@ class _MainShellState extends State<MainShell> {
             label: 'Transacc.',
           ),
           NavigationDestination(
+            icon: Icon(Icons.bar_chart_outlined, color: colorScheme.onSurface.withValues(alpha: 0.6)),
+            selectedIcon: Icon(Icons.bar_chart, color: colorScheme.primary),
+            label: 'Reportes',
+          ),
+          NavigationDestination(
             icon: Icon(Icons.settings_outlined, color: colorScheme.onSurface.withValues(alpha: 0.6)),
             selectedIcon: Icon(Icons.settings, color: colorScheme.primary),
             label: 'Config.',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.favorite_outline, color: colorScheme.onSurface.withValues(alpha: 0.6)),
-            selectedIcon: Icon(Icons.favorite, color: colorScheme.primary),
-            label: 'Apóyanos',
           ),
         ],
       ),
